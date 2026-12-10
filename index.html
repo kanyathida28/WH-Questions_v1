@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Christmas Snow Walk Rally: Wh-Questions Quest! 🎄❄️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #DDF3FF;
+      --sky-bottom: #B8E4FF;
+      --snow-white: #FFFFFF;
+      --mint-surface: #E8FFF8;
+      --pine-accent: #2EC4B6;
+      --pine-dark: #1B8A7E;
+      --santa-red: #FF4B5C;
+      --santa-red-shadow: #D63447;
+      --festive-gold: #FFD166;
+      --festive-gold-shadow: #E0A82E;
+      --slate-shadow: #CBE6F7;
+      --text-dark: #1E3A5F;
+      --text-muted: #4A6B8C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ================= DECORATIVE LAYERS (STRICTLY NON-BLOCKING) ================= */
+    #snowLayer,
+    .snowflake,
+    .bg-hills,
+    .trail-svg,
+    .decor-emoji,
+    .confetti-container,
+    .confetti-piece,
+    *::before,
+    *::after {
+      pointer-events: none !important;
+    }
+
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -40px;
+      animation: snowFall linear infinite;
+      opacity: 0.85;
+    }
+
+    .snowflake.dot {
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(16px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); }
+    }
+
+    /* ================= TOP STICKY HUD BAR ================= */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #D4ECFC;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+    }
+
+    .hud-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--santa-red);
+      text-shadow: 0 2px 0 #FFE3E6;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      background: var(--snow-white);
+      border: 2px solid #D4ECFC;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #C4E2F6;
+    }
+
+    /* ================= TACTILE 3D BUTTONS ================= */
+    .btn-tactile {
+      position: relative;
+      z-index: 10001;
+      border: none;
+      border-radius: 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto !important;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-tactile:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-tactile:active {
+      transform: translateY(4px);
+    }
+
+    .btn-tactile:disabled {
+      opacity: 0.65;
+      cursor: default;
+      transform: none;
+    }
+
+    .btn-red {
+      background: var(--santa-red);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 var(--santa-red-shadow);
+    }
+    .btn-red:active {
+      box-shadow: 0 2px 0 var(--santa-red-shadow);
+    }
+
+    .btn-gold {
+      background: var(--festive-gold);
+      color: #5C3D00;
+      box-shadow: 0 6px 0 var(--festive-gold-shadow);
+    }
+    .btn-gold:active {
+      box-shadow: 0 2px 0 var(--festive-gold-shadow);
+    }
+
+    .btn-mint {
+      background: var(--mint-surface);
+      color: var(--pine-dark);
+      border: 2px solid var(--pine-accent);
+      box-shadow: 0 5px 0 var(--pine-accent);
+    }
+    .btn-mint:active {
+      box-shadow: 0 2px 0 var(--pine-accent);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      border-radius: 15px;
+    }
+
+    /* ================= MAIN CONTAINER & MISSION BANNER ================= */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mission-banner {
+      width: 100%;
+      background: var(--snow-white);
+      border-radius: 22px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border: 3px solid #D4ECFC;
+      box-shadow: 0 7px 0 var(--slate-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mission-info {
+      flex: 1 1 280px;
+    }
+
+    .mission-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    .mission-info p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mission-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .topic-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--mint-surface);
+      color: var(--pine-dark);
+      border: 2px solid var(--pine-accent);
+    }
+
+    .topic-badge.boss {
+      background: #FFF0F1;
+      color: var(--santa-red);
+      border-color: var(--santa-red);
+    }
+
+    /* ================= WALK RALLY SNOW MAP ================= */
+    .rally-map-card {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background: linear-gradient(180deg, #EBF8FF 0%, #F7FCFF 55%, #FFFFFF 100%);
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 0 #BCE0F7, 0 18px 30px rgba(30, 58, 95, 0.12);
+      overflow: hidden;
+    }
+
+    .bg-hills {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .decor-emoji {
+      position: absolute;
+      filter: drop-shadow(0 4px 3px rgba(30, 58, 95, 0.12));
+      z-index: 2;
+      user-select: none;
+    }
+
+    .trail-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+    }
+
+    #stations-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+    }
+
+    /* Station Nodes */
+    .station-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      width: 66px;
+      height: 66px;
+      border-radius: 22px;
+      border: 4px solid #FFFFFF;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .station-num {
+      font-size: 0.78rem;
+      line-height: 1;
+      margin-bottom: 2px;
+      pointer-events: none;
+    }
+
+    .station-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .station-tag {
+      position: absolute;
+      bottom: -23px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      box-shadow: 0 3px 0 #CBE6F7;
+      pointer-events: none;
+    }
+
+    .station-node.locked {
+      background: #E2EEF7;
+      color: #7D9AB5;
+      box-shadow: 0 6px 0 #BDD5E8;
+      cursor: not-allowed;
+    }
+
+    .station-node.active {
+      background: linear-gradient(180deg, #FF6B7A 0%, var(--santa-red) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 7px 0 var(--santa-red-shadow), 0 0 0 8px rgba(255, 209, 102, 0.6);
+      cursor: pointer;
+      pointer-events: auto !important;
+      z-index: 30;
+      animation: bounceStation 1.35s infinite ease-in-out;
+    }
+
+    .station-node.active:active {
+      animation: none;
+      transform: translate(-50%, -44%);
+      box-shadow: 0 3px 0 var(--santa-red-shadow), 0 0 0 8px rgba(255, 209, 102, 0.75);
+    }
+
+    .station-node.cleared {
+      background: linear-gradient(180deg, #47DFD0 0%, var(--pine-accent) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 var(--pine-dark);
+      cursor: default;
+    }
+
+    .station-node.missed {
+      background: linear-gradient(180deg, #B5D2E8 0%, #8CB3D1 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #6A92B2;
+      cursor: default;
+    }
+
+    .station-node.boss-node.active {
+      background: linear-gradient(180deg, #FFD166 0%, #F7A01D 100%);
+      color: #4A2E00;
+      box-shadow: 0 7px 0 #C97D0C, 0 0 0 10px rgba(255, 75, 92, 0.42);
+    }
+
+    @keyframes bounceStation {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -62%) scale(1.08); }
+    }
+
+    /* Moving Player Avatar */
+    #player-avatar {
+      position: absolute;
+      z-index: 22;
+      font-size: 2.35rem;
+      transform: translate(-50%, -115%);
+      transition: left 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none !important;
+      user-select: none;
+      filter: drop-shadow(0 5px 4px rgba(30, 58, 95, 0.25));
+      animation: avatarIdle 1.8s infinite ease-in-out;
+    }
+
+    @keyframes avatarIdle {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -6px; }
+    }
+
+    /* Avatar Selector & Restart Bar */
+    .avatar-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: 0 5px 0 #CBE6F7;
+      position: relative;
+      z-index: 20;
+    }
+
+    .avatar-choice {
+      font-size: 1.4rem;
+      background: var(--snow-white);
+      border: 2px solid #D4ECFC;
+      border-radius: 14px;
+      padding: 4px 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto !important;
+      box-shadow: 0 3px 0 #CBE6F7;
+      transition: transform 0.1s;
+    }
+
+    .avatar-choice.selected {
+      background: var(--festive-gold);
+      border-color: var(--festive-gold-shadow);
+      box-shadow: 0 3px 0 var(--festive-gold-shadow);
+    }
+
+    /* ================= MODAL BACKDROPS (EXPLICIT VISIBILITY & Z-INDEX) ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: auto;
+      background: rgba(20, 48, 78, 0.65);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--snow-white);
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 0 #B6DCF5, 0 22px 40px rgba(15, 38, 64, 0.3);
+      padding: 22px 20px;
+      position: relative;
+      z-index: 10000;
+      pointer-events: auto;
+      animation: popScale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.shake {
+      animation: cardShake 0.45s ease;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-12px) rotate(-1deg); }
+      40% { transform: translateX(12px) rotate(1deg); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.86); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ================= COVER PAGE & UNOBSTRUCTED INPUTS ================= */
+    .cover-badge-row {
+      font-size: 1.85rem;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      margin: 4px 0 8px;
+      font-size: clamp(1.5rem, 4vw, 1.95rem);
+      color: var(--santa-red);
+      line-height: 1.22;
+      text-shadow: 0 2px 0 #FFE3E6;
+    }
+
+    .cover-subtitle {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--pine-dark);
+      background: var(--mint-surface);
+      border: 2px solid var(--pine-accent);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 14px;
+    }
+
+    .student-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      text-align: left;
+      margin: 12px 0 18px;
+    }
+
+    .student-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .input-group label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .input-tactile {
+      position: relative;
+      z-index: 10002;
+      pointer-events: auto;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: manipulation;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 3px solid #BCE0F7;
+      background: #F4FBFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      box-shadow: inset 0 2px 4px rgba(30, 58, 95, 0.06);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .input-tactile:focus {
+      border-color: var(--pine-accent);
+      background: #FFFFFF;
+    }
+
+    /* ================= LESSON MODAL TABS & CARDS ================= */
+    .lesson-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .lesson-tab-btn {
+      position: relative;
+      z-index: 10001;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto !important;
+      user-select: none;
+      border: 2px solid #BCE0F7;
+      background: #F0F9FF;
+      color: var(--text-dark);
+      box-shadow: 0 4px 0 #CBE6F7;
+      transition: all 0.12s ease;
+    }
+
+    .lesson-tab-btn.active {
+      background: var(--festive-gold);
+      border-color: var(--festive-gold-shadow);
+      color: #4A2E00;
+      box-shadow: 0 4px 0 var(--festive-gold-shadow);
+    }
+
+    .lesson-panel {
+      display: none;
+    }
+
+    .lesson-panel.active {
+      display: block;
+    }
+
+    .lesson-card-box {
+      background: linear-gradient(180deg, #F4FBFF 0%, #E8FFF8 100%);
+      border: 3px solid #BCE0F7;
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 0 #CBE6F7;
+    }
+
+    .lesson-card-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--santa-red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lesson-formula {
+      background: var(--snow-white);
+      border: 2px dashed var(--pine-accent);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--pine-dark);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .lesson-list {
+      margin: 0 0 10px;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .lesson-list li {
+      margin-bottom: 6px;
+    }
+
+    .lesson-thai-tip {
+      background: #FFF8E6;
+      border: 2px solid var(--festive-gold);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #2B5876;
+      line-height: 1.45;
+    }
+
+    /* ================= QUESTION MODAL ================= */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-station-pill {
+      background: var(--santa-red);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 var(--santa-red-shadow);
+    }
+
+    .q-grammar-tag {
+      background: var(--mint-surface);
+      color: var(--pine-dark);
+      border: 2px solid var(--pine-accent);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+    }
+
+    .q-prompt-box {
+      background: linear-gradient(180deg, #F0F9FF 0%, #E3F4FF 100%);
+      border: 3px solid #C8E7FC;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .q-context {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .q-sentence {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.25rem, 3.5vw, 1.55rem);
+      color: var(--text-dark);
+      line-height: 1.38;
+      margin: 0;
+    }
+
+    .q-blank {
+      display: inline-block;
+      min-width: 82px;
+      border-bottom: 4px dashed var(--santa-red);
+      color: var(--santa-red);
+      padding: 0 6px;
+    }
+
+    .q-blank.solved {
+      border-bottom-style: solid;
+      border-bottom-color: var(--pine-dark);
+      color: var(--pine-dark);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      position: relative;
+      z-index: 10001;
+      background: var(--mint-surface);
+      border: 3px solid var(--pine-accent);
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto !important;
+      user-select: none;
+      box-shadow: 0 6px 0 var(--pine-accent);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 58px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #D5FFF2;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--pine-accent);
+    }
+
+    .option-btn.wrong-choice {
+      background: #FFE5E8;
+      border-color: var(--santa-red);
+      color: var(--santa-red-shadow);
+      box-shadow: 0 4px 0 var(--santa-red);
+    }
+
+    .option-btn.correct-choice {
+      background: #D1FFF0;
+      border-color: var(--pine-dark);
+      color: var(--pine-dark);
+      box-shadow: 0 5px 0 var(--pine-dark);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box on Wrong Answer */
+    .explanation-box {
+      margin-top: 16px;
+      background: #FFF8E6;
+      border: 3px solid var(--festive-gold);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 5px 0 var(--festive-gold-shadow);
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+      animation: popScale 0.25s ease;
+    }
+
+    .exp-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: var(--santa-red);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-en {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .exp-th {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #2B5876;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 10px;
+      border-radius: 12px;
+      line-height: 1.45;
+    }
+
+    /* ================= MYSTERY GIFT BOX MODAL ================= */
+    .gift-modal-content {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .gift-box-btn {
+      position: relative;
+      z-index: 10001;
+      font-size: 5.5rem;
+      background: radial-gradient(circle, #FFF5D6 0%, #FFE08A 100%);
+      border: 4px solid var(--festive-gold);
+      border-radius: 28px;
+      width: 150px;
+      height: 150px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      pointer-events: auto !important;
+      user-select: none;
+      box-shadow: 0 8px 0 var(--festive-gold-shadow);
+      animation: giftWiggle 0.85s infinite ease-in-out;
+    }
+
+    .gift-box-btn:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.06); }
+      40% { transform: rotate(10deg) scale(1.06); }
+      60% { transform: rotate(-6deg) scale(1.03); }
+      80% { transform: rotate(6deg) scale(1.03); }
+    }
+
+    .prize-reveal {
+      display: none;
+      background: var(--mint-surface);
+      border: 3px solid var(--pine-accent);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 14px 0;
+      box-shadow: 0 6px 0 var(--pine-accent);
+    }
+
+    .prize-reveal.show {
+      display: block;
+      animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .prize-icon {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prize-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--santa-red);
+      margin: 0 0 4px;
+    }
+
+    .prize-desc {
+      margin: 0;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    /* Confetti container & particles */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      z-index: 10051;
+      font-size: 1.55rem;
+      animation: confettiExplode 1.1s ease-out forwards;
+    }
+
+    @keyframes confettiExplode {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(360deg); opacity: 0; }
+    }
+
+    /* ================= VICTORY SUMMARY MODAL ================= */
+    .student-summary-banner {
+      background: linear-gradient(180deg, #F0F9FF 0%, #E8FFF8 100%);
+      border: 3px solid var(--pine-accent);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      box-shadow: 0 4px 0 #CBE6F7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stat-tile {
+      background: #F2FAFF;
+      border: 2px solid #CBE6F7;
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #CBE6F7;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-dark);
+      margin-top: 2px;
+    }
+
+    .star-rating {
+      font-size: 2.6rem;
+      letter-spacing: 6px;
+      margin: 8px 0;
+      filter: drop-shadow(0 4px 0 #E0A82E);
+    }
+
+    @media (max-width: 640px) {
+      .rally-map-card { height: 490px; }
+      .station-node { width: 54px; height: 54px; border-radius: 18px; }
+      .station-icon { font-size: 1.2rem; }
+      .station-tag { font-size: 0.64rem; bottom: -21px; padding: 1px 6px; }
+      .options-grid { grid-template-columns: 1fr; }
+      #player-avatar { font-size: 2rem; }
+      .lesson-tabs { grid-template-columns: 1fr; }
+      .student-row-2col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Snowflakes & Confetti Containers -->
+  <div id="snowLayer" aria-hidden="true"></div>
+  <div id="confettiLayer" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Top Sticky HUD -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="brand-title">
+        <span>🎄</span>
+        <span>Christmas Snow Walk Rally</span>
+        <span>❄️</span>
+      </div>
+
+      <div class="hud-controls">
+        <div class="hud-pill" title="Student Info">
+          <span>👤</span>
+          <span id="hud-student-display">นักเรียน (ม.1 #-)</span>
+        </div>
+        <button type="button" class="btn-tactile btn-mint btn-sm" onclick="window.openLessonModal()">
+          📖 บทเรียน
+        </button>
+        <div class="hud-pill" title="Total Score">
+          <span>⭐</span>
+          <span id="score-display">0</span>
+        </div>
+        <div class="hud-pill" title="Stations Completed">
+          <span>🚩</span>
+          <span id="progress-display">0 / 10</span>
+        </div>
+        <button type="button" id="sound-toggle-btn" class="btn-tactile btn-mint btn-sm" onclick="window.toggleAudio()">
+          🔊 Music & SFX: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Walk Rally Game Area -->
+  <main class="main-container">
+    <!-- Mission & Quick Action Banner -->
+    <section class="mission-banner">
+      <div class="mission-info">
+        <h2>🎅 Wh-Questions Quest! (Grade 7 / ม.1)</h2>
+        <p id="instruction-text">Tap Station 1 on the snowy trail or click "Play Station 1 🎯" to start!</p>
+      </div>
+      <div class="mission-actions">
+        <div class="topic-badges">
+          <span class="topic-badge">1–3: Wh- + do/does</span>
+          <span class="topic-badge">4–6: Wh- + noun</span>
+          <span class="topic-badge boss">7–10: Mixed Boss 🎅</span>
+        </div>
+        <button type="button" id="play-station-btn" class="btn-tactile btn-red" onclick="window.openCurrentStation()">
+          Play Station 1 🎯
+        </button>
+      </div>
+    </section>
+
+    <!-- Visual Snowy Village Walk Rally Map -->
+    <section class="rally-map-card" id="rally-map">
+      <svg class="bg-hills" viewBox="0 0 900 540" preserveAspectRatio="none">
+        <polygon points="0,330 140,140 290,330" fill="#D5EEFF" />
+        <polygon points="140,140 105,190 130,185 145,205 165,180 185,192" fill="#FFFFFF" />
+        <polygon points="560,340 730,120 900,340" fill="#CCE8FC" />
+        <polygon points="730,120 690,175 718,170 735,192 758,168 775,180" fill="#FFFFFF" />
+        <path d="M0,250 Q240,190 480,260 T900,230 L900,540 L0,540 Z" fill="#F2FAFF" />
+        <path d="M0,360 Q280,310 540,375 T900,345 L900,540 L0,540 Z" fill="#FFFFFF" />
+      </svg>
+
+      <!-- Festive Village Emoji Props -->
+      <div class="decor-emoji" style="left: 5%; top: 10%; font-size: 2.3rem;">🎄</div>
+      <div class="decor-emoji" style="left: 88%; top: 11%; font-size: 2.4rem;">🎄</div>
+      <div class="decor-emoji" style="left: 46%; top: 14%; font-size: 2.2rem;">⛄</div>
+      <div class="decor-emoji" style="left: 8%; top: 53%; font-size: 2.1rem;">🌲</div>
+      <div class="decor-emoji" style="left: 89%; top: 58%; font-size: 2.2rem;">⛄</div>
+      <div class="decor-emoji" style="left: 44%; top: 84%; font-size: 2.2rem;">🎄</div>
+      <div class="decor-emoji" style="left: 91%; top: 84%; font-size: 2.3rem;">🎅</div>
+
+      <!-- Winding Trail Path SVG -->
+      <svg id="rally-path-svg" class="trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path id="trail-shadow" fill="none" stroke="#CBE6F7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="trail-road" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="trail-dashes" fill="none" stroke="#FF4B5C" stroke-width="0.65" stroke-dasharray="1.8 1.8" stroke-linecap="round" />
+      </svg>
+
+      <!-- Station Nodes Container -->
+      <div id="stations-layer"></div>
+
+      <!-- Moving Player Avatar -->
+      <div id="player-avatar" aria-label="Player Avatar">🦌</div>
+    </section>
+
+    <!-- Companion Picker & Restart Bar -->
+    <div class="avatar-bar">
+      <span style="font-weight: 800; font-size: 0.9rem; color: var(--text-muted);">Choose Companion:</span>
+      <button type="button" class="avatar-choice selected" data-avatar="🦌" onclick="window.selectAvatar(this, '🦌')">🦌</button>
+      <button type="button" class="avatar-choice" data-avatar="🛷" onclick="window.selectAvatar(this, '🛷')">🛷</button>
+      <button type="button" class="avatar-choice" data-avatar="⛄" onclick="window.selectAvatar(this, '⛄')">⛄</button>
+      <button type="button" class="avatar-choice" data-avatar="🐧" onclick="window.selectAvatar(this, '🐧')">🐧</button>
+      <button type="button" class="btn-tactile btn-gold btn-sm" onclick="window.restartGame(false)">
+        🔄 Restart Rally
+      </button>
+    </div>
+  </main>
+
+  <!-- ================= STEP 1: TITLE COVER SCREEN (#cover-modal active on load) ================= -->
+  <div id="cover-modal" class="modal-backdrop active" style="display: flex;" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align: center;">
+      <div class="cover-badge-row">🎅 🎄 ⛄ 🎁 ❄️ 🦌 🔔 🛷 ⭐</div>
+      <h1 class="cover-title">
+        Christmas Snow Walk Rally:<br>Wh-Questions Quest! 🎄❄️
+      </h1>
+      <div class="cover-subtitle">
+        Grade 7 (ม.1) EFL/ESL • 10 Snowy Rally Stations
+      </div>
+
+      <div class="student-form-grid">
+        <div class="input-group">
+          <label for="studentName">👤 ชื่อ - นามสกุล (Name)</label>
+          <input
+            type="text"
+            id="studentName"
+            class="input-tactile"
+            placeholder="เช่น ด.ช. ธนกร ใจดี หรือ Alex"
+            autocomplete="name"
+          />
+        </div>
+        <div class="student-row-2col">
+          <div class="input-group">
+            <label for="studentClass">🏫 ชั้น (Class)</label>
+            <input
+              type="text"
+              id="studentClass"
+              class="input-tactile"
+              placeholder="เช่น ม.1/3"
+            />
+          </div>
+          <div class="input-group">
+            <label for="studentNumber">🔢 เลขที่ (Number)</label>
+            <input
+              type="text"
+              id="studentNumber"
+              class="input-tactile"
+              placeholder="เช่น 12"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-tactile btn-red" style="width: 100%; font-size: 1.15rem;" onclick="window.goToLesson()">
+        เข้าสู่บทเรียน 📖 / Go to Lesson 📖
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2: PRE-GAME LESSON MODAL (#lesson-modal) ================= -->
+  <div id="lesson-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="text-align: center; margin-bottom: 8px;">
+        <div style="font-size: 2.2rem;">🎄📖❄️</div>
+        <h2 style="margin: 4px 0; color: var(--santa-red); font-size: 1.55rem;">
+          Learn Before You Play! 📖
+        </h2>
+        <p style="margin: 0; font-size: 0.92rem; font-weight: 800; color: var(--text-muted);">
+          บทเรียนสรุปไวยากรณ์ระดับชั้น ม.1 (Grade 7 Grammar Guide)
+        </p>
+      </div>
+
+      <div class="lesson-tabs">
+        <button type="button" id="tab-btn-1" class="lesson-tab-btn active" onclick="window.switchLessonTab(1)">
+          ❄️ Part 1: Wh-questions + do / does
+        </button>
+        <button type="button" id="tab-btn-2" class="lesson-tab-btn" onclick="window.switchLessonTab(2)">
+          🎁 Part 2: Wh-questions + noun
+        </button>
+      </div>
+
+      <!-- Panel 1: Wh-questions + do / does -->
+      <div id="lesson-panel-1" class="lesson-panel active">
+        <div class="lesson-card-box">
+          <h3>❄️ Wh-Questions + do / does</h3>
+          <div class="lesson-formula">
+            Wh-word + <strong>do / does</strong> + Subject + <strong>V.infinitive (กริยาไม่ผัน)</strong> ?
+          </div>
+          <ul class="lesson-list">
+            <li><strong>ใช้ do</strong> กับประธาน <strong>I, You, We, They</strong> หรือคำนามพหูพจน์:<br>
+              <em>"What <strong>do</strong> you do on Christmas?"</em> (คุณทำอะไรในวันคริสต์มาส?)</li>
+            <li><strong>ใช้ does</strong> กับประธาน <strong>He, She, It</strong> หรือคำนามเอกพจน์ (1 คน/1 สิ่ง):<br>
+              <em>"Where <strong>does</strong> Santa live?"</em> (ซานต้าอาศัยอยู่ที่ไหน?)</li>
+            <li><strong>ข้อควรระวัง:</strong> เมื่อใช้ <strong>does</strong> แล้ว กริยาแท้ด้านหลังไม่ต้องเติม <em>-s / -es</em> อีก!</li>
+          </ul>
+          <div class="lesson-thai-tip">
+            💡 <strong>ทริคจำง่าย ม.1:</strong> ประธานหลายคน (I, You, We, They) ใช้ <strong>do</strong> | ประธานคนเดียว (He, She, It) ใช้ <strong>does</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Wh-questions + noun -->
+      <div id="lesson-panel-2" class="lesson-panel">
+        <div class="lesson-card-box">
+          <h3>🎁 Wh-Questions + Noun (คำนาม)</h3>
+          <div class="lesson-formula">
+            <strong>[Wh-word + Noun]</strong> + do / does / is / are + Subject ... ?
+          </div>
+          <ul class="lesson-list">
+            <li><strong>What color / What time / What subject</strong> (ถามสี / เวลา / วิชา):<br>
+              <em>"<strong>What time</strong> does the party start?"</em> (งานเลี้ยงเริ่มกี่โมง?)</li>
+            <li><strong>Which + noun</strong> (อันไหน / สิ่งไหน — เลือกจากตัวเลือกที่มี):<br>
+              <em>"<strong>Which sport</strong> do you prefer, skiing or skating?"</em> (คุณชอบกีฬาไหนมากกว่ากัน?)</li>
+            <li><strong>Whose + noun</strong> (ของใคร — ถามความเป็นเจ้าของ):<br>
+              <em>"<strong>Whose bag</strong> is under the tree?"</em> (กระเป๋าของใครอยู่ใต้ต้นไม้?)</li>
+            <li><strong>How many + plural noun</strong> (จำนวนเท่าไร — ตามด้วยนามพหูพจน์):<br>
+              <em>"<strong>How many gifts</strong> do you have?"</em> (คุณมีของขวัญกี่ชิ้น?)</li>
+          </ul>
+          <div class="lesson-thai-tip">
+            💡 <strong>ทริคจำง่าย ม.1:</strong> วาง <strong>คำนาม (Noun)</strong> ติดกับ Wh-word ทันทีเพื่อระบุสิ่งที่ต้องการถามให้ชัดเจน!
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-tactile btn-red" style="width: 100%; font-size: 1.15rem;" onclick="window.startGameFromLesson()">
+        เริ่มเดินป่าคริสต์มาส! (เข้าสู่เกม) 🛷🎄
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 3A: QUESTION MODAL (#question-modal) ================= -->
+  <div id="question-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true">
+    <div id="question-card" class="modal-card">
+      <div class="q-header">
+        <span id="q-station-badge" class="q-station-pill">Station 1 of 10</span>
+        <span id="q-topic-badge" class="q-grammar-tag">Wh-questions + do / does</span>
+      </div>
+
+      <div class="q-prompt-box">
+        <div id="q-context" class="q-context">🎄 Complete the Christmas question:</div>
+        <p id="q-sentence" class="q-sentence">Where <span class="q-blank">___</span> Santa live?</p>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <!-- Wrong Answer Explanation & Reveal Box -->
+      <div id="explanation-box" class="explanation-box">
+        <h4 class="exp-title">❄️ Answer Revealed! มาดูเฉลยและหลักไวยากรณ์กัน:</h4>
+        <p id="exp-answer-reveal" class="exp-en" style="color: var(--pine-dark);"></p>
+        <p id="exp-en" class="exp-en"></p>
+        <p id="exp-th" class="exp-th"></p>
+        <button type="button" id="exp-continue-btn" class="btn-tactile btn-red" style="width: 100%;" onclick="window.nextStation()">
+          Next Station ➡️ / ข้อต่อไป ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 3B: MYSTERY GIFT BOX MODAL (#gift-modal) ================= -->
+  <div id="gift-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card gift-modal-content">
+      <div style="font-size: 1.1rem; font-weight: 800; color: var(--pine-dark);">
+        ⭐ Correct! +100 Base Points! ⭐
+      </div>
+      <h2 style="margin: 6px 0 4px; color: var(--santa-red); font-size: 1.55rem;">
+        Mystery Christmas Gift! 🔔
+      </h2>
+      <p id="gift-instruction" style="margin: 0; color: var(--text-muted); font-weight: 700;">
+        Tap the shaking gift box to unwrap a bonus prize!
+      </p>
+
+      <button type="button" id="gift-box-btn" class="gift-box-btn" aria-label="Unwrap Mystery Gift" onclick="window.openGiftBox()">
+        🎁
+      </button>
+
+      <div id="prize-reveal" class="prize-reveal">
+        <span id="prize-icon" class="prize-icon">❄️</span>
+        <h3 id="prize-title" class="prize-title">+50 Snowball Bonus!</h3>
+        <p id="prize-desc" class="prize-desc">Added to your total rally score!</p>
+      </div>
+
+      <button type="button" id="next-station-btn" class="btn-tactile btn-red" style="width: 100%; display: none;" onclick="window.finishGiftBox()">
+        Next Station ➡️ / ข้อต่อไป ➡️
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 4: VICTORY SUMMARY MODAL (#summary-modal) ================= -->
+  <div id="summary-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align: center;">
+      <div style="font-size: 2.7rem;">🎅🎄🏆🎄🎅</div>
+      <h2 style="margin: 4px 0; color: var(--santa-red); font-size: 1.75rem;">
+        Walk Rally Complete!
+      </h2>
+      <p id="victory-subtitle" style="margin: 0; color: var(--text-muted); font-weight: 700;">
+        สรุปคะแนนภารกิจ Christmas Snow Walk Rally ทั้ง 10 ด่าน!
+      </p>
+
+      <div id="victory-student-info" class="student-summary-banner">
+        <span>👤 ชื่อ: <strong id="sum-student-name">นักเรียน</strong></span>
+        <span>🏫 ชั้น: <strong id="sum-student-class">ม.1</strong></span>
+        <span>🔢 เลขที่: <strong id="sum-student-no">-</strong></span>
+      </div>
+
+      <div id="victory-stars" class="star-rating">⭐⭐⭐</div>
+
+      <div class="summary-stats">
+        <div class="stat-tile">
+          <div class="stat-label">Total Score (คะแนนรวม)</div>
+          <div id="sum-total-score" class="stat-val" style="color: var(--santa-red);">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Base Points ⭐</div>
+          <div id="sum-base-score" class="stat-val">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Gift Box Bonus 🎁</div>
+          <div id="sum-bonus-score" class="stat-val" style="color: var(--pine-dark);">+0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Correct Answers ✅</div>
+          <div id="sum-stations" class="stat-val">0 / 10</div>
+        </div>
+        <div class="stat-tile" style="grid-column: span 2;">
+          <div class="stat-label">Accuracy 🎯 (ความแม่นยำ)</div>
+          <div id="sum-accuracy" class="stat-val">100%</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-tactile btn-gold" style="width: 100%; font-size: 1.15rem;" onclick="window.restartGame(false)">
+        Play Again 🔄 / เล่นอีกครั้ง
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SAFE WEB AUDIO API SYNTHESIZER
+       ========================================================================= */
+    class FestiveAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.bgmTimer = null;
+        this.noteIndex = 0;
+        this.melody = [
+          { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, { f: 659.25, d: 2 },
+          { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, { f: 659.25, d: 2 },
+          { f: 659.25, d: 1 }, { f: 783.99, d: 1 }, { f: 523.25, d: 1.5 }, { f: 587.33, d: 0.5 },
+          { f: 659.25, d: 4 },
+          { f: 698.46, d: 1 }, { f: 698.46, d: 1 }, { f: 698.46, d: 1.5 }, { f: 698.46, d: 0.5 },
+          { f: 698.46, d: 1 }, { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, { f: 659.25, d: 0.5 }, { f: 659.25, d: 0.5 },
+          { f: 783.99, d: 1 }, { f: 783.99, d: 1 }, { f: 698.46, d: 1 }, { f: 587.33, d: 1 },
+          { f: 523.25, d: 4 }
+        ];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(function() {});
+          }
+          if (!this.bgmTimer && this.enabled) {
+            this.startBGM();
+          }
+        } catch (e) {}
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        try {
+          if (this.enabled) {
+            this.init();
+            this.startBGM();
+          } else {
+            this.stopBGM();
+          }
+        } catch (e) {}
+        return this.enabled;
+      }
+
+      startBGM() {
+        this.stopBGM();
+        var self = this;
+        var playNext = function() {
+          if (!self.enabled) return;
+          try {
+            if (!self.ctx) self.init();
+            var note = self.melody[self.noteIndex % self.melody.length];
+            self.playBellNote(note.f, note.d * 0.22);
+            self.noteIndex++;
+            self.bgmTimer = setTimeout(playNext, note.d * 240);
+          } catch (e) {}
+        };
+        playNext();
+      }
+
+      stopBGM() {
+        if (this.bgmTimer) {
+          clearTimeout(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+
+      playBellNote(freq, duration) {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          var now = this.ctx.currentTime;
+          var osc = this.ctx.createOscillator();
+          var gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.038, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      playStepPop() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          var now = this.ctx.currentTime;
+          var osc = this.ctx.createOscillator();
+          var gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        } catch (e) {}
+      }
+
+      playCorrect() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          var self = this;
+          var notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach(function(freq, idx) {
+            var now = self.ctx.currentTime + idx * 0.075;
+            var osc = self.ctx.createOscillator();
+            var gain = self.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(self.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          });
+        } catch (e) {}
+      }
+
+      playGiftUnwrap() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          var now = this.ctx.currentTime;
+          for (var i = 0; i < 8; i++) {
+            var osc = this.ctx.createOscillator();
+            var gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600 + i * 140, now + i * 0.035);
+            gain.gain.setValueAtTime(0.1, now + i * 0.035);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.15);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.035);
+            osc.stop(now + i * 0.035 + 0.16);
+          }
+          var self = this;
+          [523.25, 659.25, 783.99, 1046.5].forEach(function(freq) {
+            var osc = self.ctx.createOscillator();
+            var gain = self.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + 0.28);
+            gain.gain.setValueAtTime(0.12, now + 0.28);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+            osc.connect(gain);
+            gain.connect(self.ctx.destination);
+            osc.start(now + 0.28);
+            osc.stop(now + 0.88);
+          });
+        } catch (e) {}
+      }
+
+      playWrong() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          var self = this;
+          [260, 195].forEach(function(freq, i) {
+            var now = self.ctx.currentTime + i * 0.16;
+            var osc = self.ctx.createOscillator();
+            var gain = self.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.linearRampToValueAtTime(freq - 25, now + 0.15);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(gain);
+            gain.connect(self.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          });
+        } catch (e) {}
+      }
+
+      playVictory() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          var self = this;
+          var fanfare = [
+            { f: 523.25, t: 0, d: 0.14 },
+            { f: 659.25, t: 0.14, d: 0.14 },
+            { f: 783.99, t: 0.28, d: 0.14 },
+            { f: 1046.50, t: 0.44, d: 0.32 },
+            { f: 783.99, t: 0.78, d: 0.16 },
+            { f: 1046.50, t: 0.96, d: 0.55 }
+          ];
+          fanfare.forEach(function(n) {
+            var now = self.ctx.currentTime + n.t;
+            var osc = self.ctx.createOscillator();
+            var gain = self.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.d);
+            osc.connect(gain);
+            gain.connect(self.ctx.destination);
+            osc.start(now);
+            osc.stop(now + n.d + 0.02);
+          });
+        } catch (e) {}
+      }
+    }
+
+    var audio = new FestiveAudioEngine();
+
+    /* =========================================================================
+       2. GRADE 7 (ม.1) QUESTION BANK
+       ========================================================================= */
+    var QUESTION_POOLS = {
+      doDoes: [
+        {
+          topic: "Wh- + do / does",
+          context: "🎅 Asking about Santa's home:",
+          sentenceBefore: "Where ",
+          sentenceAfter: " Santa Claus live?",
+          correct: "does",
+          options: ["does", "do", "is", "are"],
+          ruleEn: "Use 'does' with singular third-person subjects (he, she, it, Santa Claus).",
+          ruleTh: "ใช้ 'does' เมื่อประธานเป็นเอกพจน์ (he, she, it หรือชื่อคนคนเดียว เช่น Santa Claus) และตามด้วยกริยาไม่ผัน (live)"
+        },
+        {
+          topic: "Wh- + do / does",
+          context: "🎁 Asking classmates about Christmas morning:",
+          sentenceBefore: "What ",
+          sentenceAfter: " you usually do on Christmas Day?",
+          correct: "do",
+          options: ["do", "does", "are", "has"],
+          ruleEn: "Use 'do' with 'you' and plural subjects (I, you, we, they).",
+          ruleTh: "ใช้ 'do' เมื่อประธานเป็น I, you, we, they หรือพหูพจน์ เพื่อช่วยสร้างประโยคคำถามใน Present Simple"
+        },
+        {
+          topic: "Wh- + do / does",
+          context: "🦌 Asking about Rudolph's team:",
+          sentenceBefore: "When ",
+          sentenceAfter: " the reindeer fly in the sky?",
+          correct: "do",
+          options: ["do", "does", "is", "am"],
+          ruleEn: "'The reindeer' here is plural (many reindeer, verb 'fly' has no -s), so use 'do'!",
+          ruleTh: "คำว่า 'the reindeer' ในประโยคนี้เป็นพหูพจน์ (กวางเรนเดียร์หลายตัว สังเกตจาก fly ไม่เติม s) จึงใช้ 'do'"
+        },
+        {
+          topic: "Wh- + do / does",
+          context: "⛄ Asking about a friend's winter outfit:",
+          sentenceBefore: "Why ",
+          sentenceAfter: " she wear a warm red scarf?",
+          correct: "does",
+          options: ["does", "do", "is", "doing"],
+          ruleEn: "Use 'Why + does + she + base verb (wear)' to ask for a reason.",
+          ruleTh: "โครงสร้างคำถามคือ Why + does + ประธานเอกพจน์ (she) + กริยาช่องที่ 1 (wear)"
+        },
+        {
+          topic: "Wh- + do / does",
+          context: "🎄 Asking about holiday preparation:",
+          sentenceBefore: "How ",
+          sentenceAfter: " they decorate the Christmas tree?",
+          correct: "do",
+          options: ["do", "does", "are", "is"],
+          ruleEn: "With 'they' and the action verb 'decorate', use 'do'.",
+          ruleTh: "ประธานคือ 'they' และมีคำกริยาแท้ 'decorate' (ตกแต่ง) จึงต้องใช้กริยาช่วย 'do'"
+        }
+      ],
+
+      whNoun: [
+        {
+          topic: "Wh- + noun",
+          context: "🔔 Asking about Rudolph's shiny nose:",
+          sentenceBefore: "",
+          sentenceAfter: " is Rudolph's nose? — It's bright red!",
+          correct: "What color",
+          options: ["What color", "What time", "Whose", "How many"],
+          ruleEn: "Use 'What color + be + noun' to ask about the color of something.",
+          ruleTh: "ใช้ 'What color' (สีอะไร) ตามด้วย verb to be เพื่อถามถึงสีของสิ่งของหรือสัตว์"
+        },
+        {
+          topic: "Wh- + noun",
+          context: "🛷 Choosing between two winter activities:",
+          sentenceBefore: "",
+          sentenceAfter: " do you like better, skiing or ice skating?",
+          correct: "Which sport",
+          options: ["Which sport", "Whose sport", "Where sport", "When sport"],
+          ruleEn: "Use 'Which + noun' when choosing from a small, specific set of options.",
+          ruleTh: "ใช้ 'Which + คำนาม (Which sport)' เมื่อต้องการให้เลือกจากตัวเลือกที่กำหนดให้ (skiing หรือ ice skating)"
+        },
+        {
+          topic: "Wh- + noun",
+          context: "🎁 Finding the owner of a mystery present:",
+          sentenceBefore: "",
+          sentenceAfter: " is under the Christmas tree? — It's Pim's gift!",
+          correct: "Whose gift",
+          options: ["Whose gift", "Who gift", "What time", "Which color"],
+          ruleEn: "Use 'Whose + noun' to ask who something belongs to (possession).",
+          ruleTh: "ใช้ 'Whose + คำนาม (Whose gift = ของขวัญของใคร)' เพื่อถามความเป็นเจ้าของ"
+        },
+        {
+          topic: "Wh- + noun",
+          context: "⏰ Checking the Christmas party schedule:",
+          sentenceBefore: "",
+          sentenceAfter: " does the school Christmas party start?",
+          correct: "What time",
+          options: ["What time", "What color", "Whose clock", "Which day"],
+          ruleEn: "Use 'What time + do/does' to ask for the exact clock time of an event.",
+          ruleTh: "ใช้ 'What time' (กี่โมง / เวลาเท่าไร) เพื่อถามเวลาที่แน่นอนของกิจกรรม"
+        },
+        {
+          topic: "Wh- + noun",
+          context: "📚 Asking about favorite school subjects:",
+          sentenceBefore: "",
+          sentenceAfter: " does Niran study on Tuesday morning?",
+          correct: "What subject",
+          options: ["What subject", "Whose subject", "Where subject", "Who subject"],
+          ruleEn: "Combine 'What + noun (subject)' before 'does' to ask specifically what is studied.",
+          ruleTh: "วางคำนามต่อท้าย What เป็น 'What subject' (วิชาอะไร) แล้วตามด้วย does + ประธาน"
+        }
+      ],
+
+      bossMix: [
+        {
+          topic: "Mixed Challenge 🎅 (Wh- + noun)",
+          context: "🎅 Winter Challenge #1:",
+          sentenceBefore: "",
+          sentenceAfter: " does Santa ride on Christmas Eve?",
+          correct: "Which sleigh",
+          options: ["Which sleigh", "Whose ride", "What color", "Where sleigh"],
+          ruleEn: "Use 'Which + noun (Which sleigh)' + 'does' + subject + base verb (ride).",
+          ruleTh: "โครงสร้างผสม: Which + คำนาม (Which sleigh = เลื่อนคันไหน) + does + Santa + กริยาช่อง 1 (ride)"
+        },
+        {
+          topic: "Mixed Challenge 🎅 (Wh- + do/does)",
+          context: "🎄 Winter Challenge #2:",
+          sentenceBefore: "Where ",
+          sentenceAfter: " your best friend go during the winter holiday?",
+          correct: "does",
+          options: ["does", "do", "is", "are"],
+          ruleEn: "'Your best friend' is singular (1 person = he/she), so use 'does' with 'go'!",
+          ruleTh: "'your best friend' มีคนเดียว (เอกพจน์) และมีกริยาแท้คือ 'go' จึงต้องใช้ 'does'"
+        },
+        {
+          topic: "Mixed Challenge 🎅 (Wh- + noun)",
+          context: "❄️ Winter Challenge #3:",
+          sentenceBefore: "",
+          sentenceAfter: " are these on the snow? — They are Santa's boots!",
+          correct: "Whose boots",
+          options: ["Whose boots", "What time", "Which color", "Who boots"],
+          ruleEn: "Use 'Whose + plural noun (Whose boots)' + 'are' to ask about the owner of plural items.",
+          ruleTh: "ใช้ 'Whose + คำนามพหูพจน์ (Whose boots = รองเท้าบูทของใคร)' ตามด้วย 'are'"
+        },
+        {
+          topic: "Mixed Challenge 🎅 (Wh- + noun)",
+          context: "🔔 Winter Challenge #4:",
+          sentenceBefore: "",
+          sentenceAfter: " do the elves wrap every night? — About 500 boxes!",
+          correct: "How many gifts",
+          options: ["How many gifts", "How much gift", "What color gift", "Whose gifts"],
+          ruleEn: "Use 'How many + plural countable noun (gifts)' to ask about quantity.",
+          ruleTh: "ใช้ 'How many + คำนามนับได้พหูพจน์ (How many gifts)' เพื่อถามจำนวนสิ่งของที่นับได้"
+        }
+      ]
+    };
+
+    /* =========================================================================
+       3. 10 STATION COORDINATES ON THE SNOWY WALK RALLY MAP
+       ========================================================================= */
+    var STATION_COORDS = [
+      { id: 1, x: 11, y: 84, label: "1: Do/Does" },
+      { id: 2, x: 30, y: 78, label: "2: Do/Does" },
+      { id: 3, x: 50, y: 83, label: "3: Do/Does" },
+      { id: 4, x: 72, y: 73, label: "4: Wh+Noun" },
+      { id: 5, x: 85, y: 56, label: "5: Wh+Noun" },
+      { id: 6, x: 63, y: 49, label: "6: Wh+Noun" },
+      { id: 7, x: 42, y: 55, label: "7: Boss 🎅", isBoss: true },
+      { id: 8, x: 21, y: 40, label: "8: Boss 🎅", isBoss: true },
+      { id: 9, x: 44, y: 25, label: "9: Boss 🎅", isBoss: true },
+      { id: 10, x: 70, y: 20, label: "10: Final 🎅", isBoss: true }
+    ];
+
+    /* =========================================================================
+       4. GLOBAL APPLICATION STATE
+       ========================================================================= */
+    var state = {
+      currentStationIndex: 0,
+      score: 0,
+      baseScore: 0,
+      bonusScore: 0,
+      correctAnswers: 0,
+      stationResults: [],
+      questions: [],
+      selectedAvatar: "🦌",
+      questionAnswered: false,
+      giftUnwrapped: false,
+      student: {
+        name: "นักเรียน",
+        classRoom: "ม.1",
+        number: "-"
+      }
+    };
+
+    /* =========================================================================
+       5. EXPLICIT MODAL SWITCHING HELPER
+       ========================================================================= */
+    function showOnlyModal(targetId) {
+      var modalIds = ['cover-modal', 'lesson-modal', 'question-modal', 'gift-modal', 'summary-modal'];
+      for (var i = 0; i < modalIds.length; i++) {
+        var id = modalIds[i];
+        var el = document.getElementById(id);
+        if (!el) continue;
+        if (id === targetId) {
+          el.classList.add('active');
+          el.style.display = 'flex';
+        } else {
+          el.classList.remove('active');
+          el.style.display = 'none';
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. HELPERS: SHUFFLE, SNOWFLAKES, CONFETTI, TRAIL SVG
+       ========================================================================= */
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function initSnowfall() {
+      var container = document.getElementById('snowLayer');
+      if (!container) return;
+      container.innerHTML = '';
+      var flakes = ['❄️', '✨', '❄️', 'dot', 'dot', 'dot'];
+      for (var i = 0; i < 30; i++) {
+        var el = document.createElement('div');
+        var kind = flakes[i % flakes.length];
+        el.className = kind === 'dot' ? 'snowflake dot' : 'snowflake';
+        if (kind === 'dot') {
+          var size = 5 + Math.random() * 7;
+          el.style.width = size + 'px';
+          el.style.height = size + 'px';
+        } else {
+          el.textContent = kind;
+          el.style.fontSize = (12 + Math.random() * 14) + 'px';
+        }
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.animationDuration = (7 + Math.random() * 9) + 's';
+        el.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    function drawRallyTrail() {
+      var d = 'M ' + STATION_COORDS[0].x + ' ' + STATION_COORDS[0].y;
+      for (var i = 1; i < STATION_COORDS.length; i++) {
+        var prev = STATION_COORDS[i - 1];
+        var curr = STATION_COORDS[i];
+        var midX = (prev.x + curr.x) / 2;
+        var midY = (prev.y + curr.y) / 2 - 4;
+        d += ' Q ' + midX + ' ' + midY + ', ' + curr.x + ' ' + curr.y;
+      }
+      var shadow = document.getElementById('trail-shadow');
+      var road = document.getElementById('trail-road');
+      var dashes = document.getElementById('trail-dashes');
+      if (shadow) shadow.setAttribute('d', d);
+      if (road) road.setAttribute('d', d);
+      if (dashes) dashes.setAttribute('d', d);
+    }
+
+    function spawnConfettiBurst(originEl) {
+      if (!originEl) return;
+      var rect = originEl.getBoundingClientRect();
+      var centerX = rect.left + rect.width / 2;
+      var centerY = rect.top + rect.height / 2;
+      var icons = ['⭐', '❄️', '🎄', '✨', '🎁', '🔔'];
+      var host = document.getElementById('confettiLayer') || document.body;
+
+      for (var i = 0; i < 18; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.textContent = icons[i % icons.length];
+        piece.style.left = centerX + 'px';
+        piece.style.top = centerY + 'px';
+        var angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.3);
+        var dist = 80 + Math.random() * 130;
+        piece.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+        piece.style.setProperty('--dy', (Math.sin(angle) * dist - 30) + 'px');
+        host.appendChild(piece);
+        (function(p) {
+          setTimeout(function() { if (p && p.parentNode) p.parentNode.removeChild(p); }, 1150);
+        })(piece);
+      }
+    }
+
+    function buildSessionQuestions() {
+      var s1to3 = shuffleArray(QUESTION_POOLS.doDoes).slice(0, 3);
+      var s4to6 = shuffleArray(QUESTION_POOLS.whNoun).slice(0, 3);
+      var s7to10 = shuffleArray(QUESTION_POOLS.bossMix).slice(0, 4);
+      var combined = s1to3.concat(s4to6, s7to10);
+      return combined.map(function(q) {
+        return {
+          topic: q.topic,
+          context: q.context,
+          sentenceBefore: q.sentenceBefore,
+          sentenceAfter: q.sentenceAfter,
+          correct: q.correct,
+          options: q.options,
+          ruleEn: q.ruleEn,
+          ruleTh: q.ruleTh,
+          shuffledOptions: shuffleArray(q.options)
+        };
+      });
+    }
+
+    function renderStations() {
+      var layer = document.getElementById('stations-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+
+      STATION_COORDS.forEach(function(st, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = st.x + '%';
+        btn.style.top = st.y + '%';
+
+        var statusClass = 'locked';
+        var iconChar = '🔒';
+
+        if (idx < state.currentStationIndex) {
+          var res = state.stationResults[idx];
+          if (res === 'cleared') {
+            statusClass = 'cleared';
+            iconChar = '⭐';
+          } else {
+            statusClass = 'missed';
+            iconChar = '❄️';
+          }
+        } else if (idx === state.currentStationIndex) {
+          statusClass = 'active';
+          iconChar = st.isBoss ? '🎅' : '🎯';
+        }
+
+        btn.className = 'station-node ' + statusClass + (st.isBoss ? ' boss-node' : '');
+        btn.setAttribute('aria-label', 'Station ' + st.id);
+        btn.innerHTML =
+          '<span class="station-num">S' + st.id + '</span>' +
+          '<span class="station-icon">' + iconChar + '</span>' +
+          '<span class="station-tag">' + st.label + '</span>';
+
+        if (idx === state.currentStationIndex) {
+          btn.setAttribute('onclick', 'window.openStation(' + idx + ')');
+        }
+
+        layer.appendChild(btn);
+      });
+    }
+
+    function moveAvatarToStation(idx) {
+      var avatarEl = document.getElementById('player-avatar');
+      if (!avatarEl) return;
+      var target = STATION_COORDS[Math.min(idx, STATION_COORDS.length - 1)];
+      avatarEl.style.left = target.x + '%';
+      avatarEl.style.top = target.y + '%';
+    }
+
+    function updateHUD() {
+      var scoreEl = document.getElementById('score-display');
+      var progEl = document.getElementById('progress-display');
+      var stuEl = document.getElementById('hud-student-display');
+      var playBtn = document.getElementById('play-station-btn');
+
+      if (scoreEl) scoreEl.textContent = state.score;
+      if (progEl) progEl.textContent = Math.min(state.currentStationIndex, 10) + ' / 10';
+      if (stuEl) {
+        stuEl.textContent = state.student.name + ' (' + state.student.classRoom + ' #' + state.student.number + ')';
+      }
+
+      if (playBtn) {
+        if (state.currentStationIndex < 10) {
+          playBtn.textContent = 'Play Station ' + (state.currentStationIndex + 1) + ' 🎯';
+          playBtn.disabled = false;
+        } else {
+          playBtn.textContent = 'Rally Complete 🏆';
+          playBtn.disabled = true;
+        }
+      }
+    }
+
+    function showVictorySummary() {
+      try { audio.playVictory(); } catch (e) {}
+      var accuracy = Math.round((state.correctAnswers / 10) * 100);
+
+      var stars = '⭐⭐⭐';
+      var msg = 'ยอดเยี่ยมมาก! เก่งทั้ง Wh-questions + do/does และ Wh-questions + noun เลย!';
+      if (accuracy < 50) {
+        stars = '⭐';
+        msg = 'พยายามได้ดีมาก! ลองเปิดบทเรียนทบทวนแล้วเล่นอีกครั้งนะ!';
+      } else if (accuracy < 80) {
+        stars = '⭐⭐';
+        msg = 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวเต็มแน่นอน!';
+      }
+
+      document.getElementById('victory-stars').textContent = stars;
+      document.getElementById('victory-subtitle').textContent = msg;
+      document.getElementById('sum-student-name').textContent = state.student.name;
+      document.getElementById('sum-student-class').textContent = state.student.classRoom;
+      document.getElementById('sum-student-no').textContent = state.student.number;
+      document.getElementById('sum-total-score').textContent = state.score;
+      document.getElementById('sum-base-score').textContent = state.baseScore;
+      document.getElementById('sum-bonus-score').textContent = '+' + state.bonusScore;
+      document.getElementById('sum-stations').textContent = state.correctAnswers + ' / 10';
+      document.getElementById('sum-accuracy').textContent = accuracy + '%';
+
+      showOnlyModal('summary-modal');
+      spawnConfettiBurst(document.getElementById('victory-stars'));
+    }
+
+    /* =========================================================================
+       7. GLOBAL WINDOW HANDLERS (DIRECTLY CALLED BY ONCLICK ATTRIBUTES)
+       ========================================================================= */
+    window.goToLesson = function() {
+      try {
+        audio.init();
+        audio.playStepPop();
+      } catch (e) {}
+
+      var nameEl = document.getElementById('studentName');
+      var classEl = document.getElementById('studentClass');
+      var numEl = document.getElementById('studentNumber');
+
+      var rawName = nameEl ? nameEl.value.trim() : '';
+      var rawClass = classEl ? classEl.value.trim() : '';
+      var rawNo = numEl ? numEl.value.trim() : '';
+
+      state.student = {
+        name: rawName || 'นักเรียน',
+        classRoom: rawClass || 'ม.1',
+        number: rawNo || '-'
+      };
+
+      updateHUD();
+      showOnlyModal('lesson-modal');
+    };
+
+    window.openLessonModal = function() {
+      try { audio.playStepPop(); } catch (e) {}
+      showOnlyModal('lesson-modal');
+    };
+
+    window.switchLessonTab = function(tabNum) {
+      try { audio.playStepPop(); } catch (e) {}
+      var t1 = document.getElementById('tab-btn-1');
+      var t2 = document.getElementById('tab-btn-2');
+      var p1 = document.getElementById('lesson-panel-1');
+      var p2 = document.getElementById('lesson-panel-2');
+      if (t1) t1.classList.toggle('active', tabNum === 1);
+      if (t2) t2.classList.toggle('active', tabNum === 2);
+      if (p1) p1.classList.toggle('active', tabNum === 1);
+      if (p2) p2.classList.toggle('active', tabNum === 2);
+    };
+
+    window.startGameFromLesson = function() {
+      try {
+        audio.init();
+        audio.playStepPop();
+      } catch (e) {}
+
+      showOnlyModal(null);
+      if (!state.questions || state.questions.length === 0) {
+        state.questions = buildSessionQuestions();
+      }
+      updateHUD();
+      renderStations();
+      moveAvatarToStation(state.currentStationIndex);
+    };
+
+    window.selectAvatar = function(btnEl, emoji) {
+      try { audio.playStepPop(); } catch (e) {}
+      var all = document.querySelectorAll('.avatar-choice');
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove('selected');
+      }
+      if (btnEl) btnEl.classList.add('selected');
+      state.selectedAvatar = emoji;
+      var avatarEl = document.getElementById('player-avatar');
+      if (avatarEl) avatarEl.textContent = emoji;
+    };
+
+    window.toggleAudio = function() {
+      var isOn = false;
+      try {
+        isOn = audio.toggle();
+      } catch (e) {
+        isOn = false;
+      }
+      var btn = document.getElementById('sound-toggle-btn');
+      if (btn) {
+        btn.textContent = isOn ? '🔊 Music & SFX: ON' : '🔇 Music & SFX: OFF';
+      }
+    };
+
+    window.openCurrentStation = function() {
+      if (state.currentStationIndex < 10) {
+        window.openStation(state.currentStationIndex);
+      }
+    };
+
+    window.openStation = function(idx) {
+      if (idx !== state.currentStationIndex || idx >= state.questions.length) return;
+      try { audio.playStepPop(); } catch (e) {}
+      state.questionAnswered = false;
+
+      var q = state.questions[idx];
+      var card = document.getElementById('question-card');
+      if (card) card.classList.remove('shake');
+
+      document.getElementById('q-station-badge').textContent = 'Station ' + (idx + 1) + ' of 10';
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-context').textContent = q.context;
+      document.getElementById('q-sentence').innerHTML =
+        q.sentenceBefore + '<span id="q-blank-span" class="q-blank">___</span>' + q.sentenceAfter;
+
+      var expBox = document.getElementById('explanation-box');
+      if (expBox) expBox.classList.remove('show');
+
+      var grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      q.shuffledOptions.forEach(function(optText, optIdx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.textContent = optText;
+        btn.setAttribute('onclick', 'window.selectOption(' + optIdx + ')');
+        grid.appendChild(btn);
+      });
+
+      showOnlyModal('question-modal');
+    };
+
+    window.selectOption = function(optIdx) {
+      if (state.questionAnswered) return;
+      state.questionAnswered = true;
+
+      var q = state.questions[state.currentStationIndex];
+      var selectedOpt = q.shuffledOptions[optIdx];
+      var isCorrect = selectedOpt === q.correct;
+      var allBtns = document.querySelectorAll('#options-grid .option-btn');
+      var blankSpan = document.getElementById('q-blank-span');
+
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+        if (allBtns[i].textContent === q.correct) {
+          allBtns[i].classList.add('correct-choice');
+        }
+      }
+
+      if (blankSpan) {
+        blankSpan.textContent = q.correct;
+        blankSpan.classList.add('solved');
+      }
+
+      if (isCorrect) {
+        try { audio.playCorrect(); } catch (e) {}
+        state.score += 100;
+        state.baseScore += 100;
+        state.correctAnswers++;
+        state.stationResults[state.currentStationIndex] = 'cleared';
+        updateHUD();
+
+        setTimeout(function() {
+          state.giftUnwrapped = false;
+          var giftBtn = document.getElementById('gift-box-btn');
+          giftBtn.style.display = 'flex';
+          giftBtn.textContent = '🎁';
+          document.getElementById('gift-instruction').textContent =
+            'Tap the shaking gift box to unwrap a bonus prize!';
+          document.getElementById('prize-reveal').classList.remove('show');
+          document.getElementById('next-station-btn').style.display = 'none';
+          showOnlyModal('gift-modal');
+        }, 450);
+      } else {
+        try { audio.playWrong(); } catch (e) {}
+        if (allBtns[optIdx]) {
+          allBtns[optIdx].classList.add('wrong-choice');
+        }
+        state.stationResults[state.currentStationIndex] = 'missed';
+
+        var card = document.getElementById('question-card');
+        if (card) {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+        }
+
+        document.getElementById('exp-answer-reveal').textContent =
+          '✅ Correct Answer: "' + q.sentenceBefore + q.correct + q.sentenceAfter + '"';
+        document.getElementById('exp-en').textContent = '📘 Rule: ' + q.ruleEn;
+        document.getElementById('exp-th').textContent = '🇹🇭 คำอธิบาย: ' + q.ruleTh;
+
+        var continueBtn = document.getElementById('exp-continue-btn');
+        continueBtn.textContent =
+          state.currentStationIndex === 9
+            ? 'See Final Results 🏆 / ข้อต่อไป ➡️'
+            : 'Next Station ➡️ / ข้อต่อไป ➡️';
+
+        document.getElementById('explanation-box').classList.add('show');
+      }
+    };
+
+    window.openGiftBox = function() {
+      if (state.giftUnwrapped) return;
+      state.giftUnwrapped = true;
+
+      var giftBtn = document.getElementById('gift-box-btn');
+      try { audio.playGiftUnwrap(); } catch (e) {}
+      spawnConfettiBurst(giftBtn);
+
+      var prizes = [
+        { icon: '❄️', title: '+50 Snowball Bonus!', desc: 'You earned +50 extra winter points!', points: 50 },
+        { icon: '🍬', title: '+100 Candy Cane Bonus!', desc: 'Sweet grammar mastery! +100 points!', points: 100 },
+        { icon: '🎅', title: '+150 Santa Jackpot!', desc: 'Ho Ho Ho! Mega festive bonus!', points: 150 },
+        { icon: '🦌', title: '+200 Reindeer Mega Bonus!', desc: 'Rudolph is amazed! +200 mega points!', points: 200 }
+      ];
+
+      var chosen = prizes[Math.floor(Math.random() * prizes.length)];
+      state.score += chosen.points;
+      state.bonusScore += chosen.points;
+      updateHUD();
+
+      giftBtn.style.display = 'none';
+      document.getElementById('gift-instruction').textContent = 'You unwrapped a festive reward!';
+      document.getElementById('prize-icon').textContent = chosen.icon;
+      document.getElementById('prize-title').textContent = chosen.title;
+      document.getElementById('prize-desc').textContent = chosen.desc;
+      document.getElementById('prize-reveal').classList.add('show');
+
+      var nextBtn = document.getElementById('next-station-btn');
+      nextBtn.textContent =
+        state.currentStationIndex === 9
+          ? 'See Final Results 🏆 / ข้อต่อไป ➡️'
+          : 'Next Station ➡️ / ข้อต่อไป ➡️';
+      nextBtn.style.display = 'inline-flex';
+    };
+
+    window.finishGiftBox = function() {
+      window.nextStation();
+    };
+
+    window.nextStation = function() {
+      try { audio.playStepPop(); } catch (e) {}
+      showOnlyModal(null);
+
+      state.currentStationIndex++;
+      updateHUD();
+      renderStations();
+
+      if (state.currentStationIndex >= 10) {
+        setTimeout(showVictorySummary, 280);
+      } else {
+        moveAvatarToStation(state.currentStationIndex);
+        document.getElementById('instruction-text').textContent =
+          'Tap Station ' + (state.currentStationIndex + 1) + ' on the trail or click "Play Station ' + (state.currentStationIndex + 1) + ' 🎯"!';
+      }
+    };
+
+    window.restartGame = function(showCoverFirst) {
+      state.currentStationIndex = 0;
+      state.score = 0;
+      state.baseScore = 0;
+      state.bonusScore = 0;
+      state.correctAnswers = 0;
+      state.stationResults = [];
+      state.questions = buildSessionQuestions();
+      state.questionAnswered = false;
+      state.giftUnwrapped = false;
+
+      showOnlyModal(showCoverFirst ? 'cover-modal' : null);
+      updateHUD();
+      renderStations();
+      moveAvatarToStation(0);
+      var inst = document.getElementById('instruction-text');
+      if (inst) {
+        inst.textContent = 'Tap Station 1 on the snowy trail or click "Play Station 1 🎯" to start!';
+      }
+    };
+
+    /* =========================================================================
+       8. IMMEDIATE INITIALIZATION (RUNS RIGHT AFTER BODY PARSES)
+       ========================================================================= */
+    try {
+      initSnowfall();
+      drawRallyTrail();
+      window.restartGame(true);
+    } catch (e) {}
+  </script>
+</body>
+</html>
